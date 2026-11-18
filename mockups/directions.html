@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VDB Visual Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a60;--bg:#eef0f4;--muted:#5a6488}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:32px 16px 64px}
+.intro{max-width:1100px;margin:0 auto 32px}
+.intro h1{font-size:28px;margin-bottom:8px}
+.intro p{color:var(--muted);max-width:70ch;line-height:1.5}
+.dir{max-width:1100px;margin:0 auto 48px}
+.dir header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:12px}
+.dir h2{font-size:22px}
+.dir .tag{font-size:14px;color:var(--muted)}
+.dir ul.why{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px 18px;max-width:80ch}
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(20,30,70,.18);border:1px solid rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:16px}
+.nav img{height:34px;display:block}
+.nav .links{display:flex;gap:20px;font-size:14px}
+.nav .cta{font-size:14px;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.hero{padding:56px 28px 40px}
+.hero .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.hero h3{font-size:clamp(32px,5vw,56px);line-height:1.05;max-width:16ch}
+.hero p{margin-top:18px;max-width:56ch;font-size:17px;line-height:1.55}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 28px 32px}
+.door{padding:22px;border-radius:12px}
+.door b{display:block;font-size:19px;margin-bottom:6px}
+.door span{font-size:14px;line-height:1.45;display:block}
+.door i{font-style:normal;display:inline-block;margin-top:14px;font-size:14px;font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 28px}
+.proof div{font-size:13px;line-height:1.4}
+.proof strong{display:block;font-size:22px;margin-bottom:2px}
+@media (max-width:760px){.nav .links{display:none}.doors,.proof{grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr}}
+
+/* A: Family */
+.a{background:#F3F5FA;color:#24306C}
+.a .nav{border-bottom:1px solid rgba(36,48,108,.12)}
+.a .cta{background:#24306C;color:#fff}
+.a .eyebrow{color:#A8620A;font-family:"IBM Plex Mono",monospace}
+.a h3{font-family:Newsreader,Georgia,serif;font-weight:400}
+.a h3 em{font-style:normal;color:#A8620A}
+.a .hero p{color:#5A6488}
+.a .door{background:#fff;border:1px solid rgba(36,48,108,.12)}
+.a .door span{color:#5A6488}.a .door i{color:#A8620A}
+.a .proof{background:#24306C;color:#E9EDF6}
+.a .proof strong{font-family:Newsreader,Georgia,serif;font-weight:400;color:#F7B948}
+
+/* B: Logo-led teal */
+.b{background:#fff;color:#14244f;font-family:Inter,system-ui,sans-serif}
+.b .cta{background:linear-gradient(135deg,#177D8B,#164269);color:#fff}
+.b .nav .links a{color:#14244f}
+.b .hero{background:radial-gradient(1200px 400px at 90% -10%,rgba(23,125,139,.16),transparent 60%)}
+.b .eyebrow{color:#177D8B;font-weight:600}
+.b h3{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.01em}
+.b h3 em{font-style:normal;background:linear-gradient(135deg,#177D8B,#164269);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .hero p{color:#4b5878}
+.b .door{background:#F4F8FA;border-top:4px solid #177D8B}
+.b .door:nth-child(2){border-top-color:#F09018}
+.b .door:nth-child(3){border-top-color:#164269}
+.b .door b{font-family:Montserrat,sans-serif}
+.b .door span{color:#4b5878}.b .door i{color:#177D8B}
+.b .proof{border-top:1px solid #e3e8ef}
+.b .proof strong{font-family:Montserrat,sans-serif;color:#177D8B}
+
+/* C: Engineering night */
+.c{background:#0B1029;color:#E9EDF6;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.c .nav{border-bottom:1px solid rgba(246,247,251,.12)}
+.c .cta{border:1px solid #F09018;color:#F7B948}
+.c .eyebrow{font-family:"IBM Plex Mono",monospace;color:#5fc3cf}
+.c h3{font-family:"IBM Plex Sans",sans-serif;font-weight:600;letter-spacing:-.02em}
+.c h3 em{font-style:normal;color:#F09018}
+.c .hero p{color:#8A93B4}
+.c .door{background:rgba(255,255,255,.04);border:1px solid rgba(246,247,251,.14)}
+.c .door b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:17px}
+.c .door span{color:#8A93B4}.c .door i{color:#5fc3cf;font-family:"IBM Plex Mono",monospace;font-weight:400}
+.c .proof{border-top:1px solid rgba(246,247,251,.12)}
+.c .proof strong{font-family:"IBM Plex Mono",monospace;font-weight:500;color:#F7B948}
+.c .proof div{color:#8A93B4}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Vertex Data Bridge: three visual directions</h1>
+  <p>Same words and structure in each, so you're only judging the look. All three use the current VDB pyramid logo and fit the mobile-first, no-stock-photo brief. Pick one, or mix (say, "A's type with B's colours").</p>
+</div>
+
+<section class="dir">
+  <header><h2>A · Family</h2><span class="tag">Venture Vertex's sibling: paper, navy, gold, serif headlines</span></header>
+  <ul class="why"><li>Reads as one family with venture-vertex.com (same navy #24306C, gold accent, Newsreader + IBM Plex).</li><li>Calm, editorial, senior. Feels like an advisory firm more than a staffing agency.</li><li>Risk: the logo's teal plays a smaller part; job seekers may find it a little formal.</li></ul>
+  <div class="frame a">
+    <div class="nav"><img src="../src/assets/img/vdb-logo.png" alt="Vertex Data Bridge" style="height:46px"><div class="links"><a>Talent</a><a>Careers</a><a>Services</a><a>Products</a><a>About</a></div><a class="cta">Share a requirement</a></div>
+    <div class="hero"><div class="eyebrow">Bengaluru · Talent, delivery, products</div><h3>Engineers who've been <em>checked by engineers.</em></h3><p>One accountable partner for talent, delivery and AI-governance products, led by an engineering leader who ran software for 15,000+ cloud environments.</p></div>
+    <div class="doors"><div class="door"><b>Hire talent</b><span>Contract, permanent or project teams across 40+ skill pools.</span><i>Share a requirement →</i></div><div class="door"><b>Find a job</b><span>Open roles, freshers welcome. Your branch doesn't box you in.</span><i>See open roles →</i></div><div class="door"><b>Build with us</b><span>Cloud, data and AI, enterprise apps and lifecycle at scale.</span><i>Talk to us →</i></div></div>
+    <div class="proof"><div><strong>27 yrs</strong>engineering leadership</div><div><strong>15,000+</strong>SaaS environments run at Oracle</div><div><strong>2</strong>US patents</div><div><strong>MSME</strong>Udyam registered</div></div>
+  </div>
+</section>
+
+<section class="dir">
+  <header><h2>B · Logo-led</h2><span class="tag">Bright white, the logo's teal-to-navy gradient, geometric headlines</span></header>
+  <ul class="why"><li>Built from the VDB logo itself (teal #177D8B to navy #164269, Montserrat like the wordmark), with Venture Vertex's orange as the second accent.</li><li>Friendliest for job seekers coming from WhatsApp links; clear, modern, high-contrast on phones.</li><li>Risk: a more common "tech company" look; less visibly tied to Venture Vertex.</li></ul>
+  <div class="frame b">
+    <div class="nav"><img src="../src/assets/img/vdb-logo.png" alt="Vertex Data Bridge" style="height:46px"><div class="links"><a>Talent</a><a>Careers</a><a>Services</a><a>Products</a><a>About</a></div><a class="cta">Share a requirement</a></div>
+    <div class="hero"><div class="eyebrow">Bengaluru · Talent, delivery, products</div><h3>Engineers who've been <em>checked by engineers.</em></h3><p>One accountable partner for talent, delivery and AI-governance products, led by an engineering leader who ran software for 15,000+ cloud environments.</p></div>
+    <div class="doors"><div class="door"><b>Hire talent</b><span>Contract, permanent or project teams across 40+ skill pools.</span><i>Share a requirement →</i></div><div class="door"><b>Find a job</b><span>Open roles, freshers welcome. Your branch doesn't box you in.</span><i>See open roles →</i></div><div class="door"><b>Build with us</b><span>Cloud, data and AI, enterprise apps and lifecycle at scale.</span><i>Talk to us →</i></div></div>
+    <div class="proof"><div><strong>27 yrs</strong>engineering leadership</div><div><strong>15,000+</strong>SaaS environments run at Oracle</div><div><strong>2</strong>US patents</div><div><strong>MSME</strong>Udyam registered</div></div>
+  </div>
+</section>
+
+<section class="dir">
+  <header><h2>C · Engineering night</h2><span class="tag">Dark navy, blueprint grid, mono labels, gold and teal</span></header>
+  <ul class="why"><li>Signals "engineers, silicon, GPUs": suits the AI-era and semiconductor talent story.</li><li>Shares Venture Vertex's dark-panel palette (navy-ink #0B1029, gold).</li><li>Risk: dark sites read less "approachable" to freshers and HR buyers; long pages tire on phones.</li></ul>
+  <div class="frame c">
+    <div class="nav"><img src="../src/assets/img/vdb-logo-white.png" alt="Vertex Data Bridge" style="height:46px"><div class="links"><a>Talent</a><a>Careers</a><a>Services</a><a>Products</a><a>About</a></div><a class="cta">Share a requirement</a></div>
+    <div class="hero"><div class="eyebrow">// Bengaluru · talent, delivery, products</div><h3>Engineers who've been <em>checked by engineers.</em></h3><p>One accountable partner for talent, delivery and AI-governance products, led by an engineering leader who ran software for 15,000+ cloud environments.</p></div>
+    <div class="doors"><div class="door"><b>hire_talent</b><span>Contract, permanent or project teams across 40+ skill pools.</span><i>share a requirement →</i></div><div class="door"><b>find_a_job</b><span>Open roles, freshers welcome. Your branch doesn't box you in.</span><i>see open roles →</i></div><div class="door"><b>build_with_us</b><span>Cloud, data and AI, enterprise apps and lifecycle at scale.</span><i>talk to us →</i></div></div>
+    <div class="proof"><div><strong>27 yrs</strong>engineering leadership</div><div><strong>15,000+</strong>SaaS environments run at Oracle</div><div><strong>2</strong>US patents</div><div><strong>MSME</strong>Udyam registered</div></div>
+  </div>
+</section>
+</body>
+</html>
