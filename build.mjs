@@ -2,12 +2,16 @@
 // Run: node build.mjs   (no dependencies)
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SRC = join(root, "src"), OUT = join(root, "docs");
 const SITE = "https://vertexdatabridge.com";
 const EMAIL = "staffing@vertexdatabridge.com";
+// Short content hashes, added to asset links so browsers fetch fresh CSS/JS after every change.
+const ver = (f) => createHash("sha1").update(readFileSync(join(SRC, "assets", f))).digest("hex").slice(0, 8);
+const VER = { css: ver("css/site.css"), js: ver("js/site.js") };
 const JOBS = "https://jobs.vertexdatabridge.com";
 const VV = "https://www.venture-vertex.com";
 
@@ -43,7 +47,7 @@ const head = (p) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=${VER.css}">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"${SITE}","logo":"${SITE}/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"${EMAIL}","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
 </head>
@@ -67,7 +71,7 @@ const foot = (p) => `
   <span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · ClayWorks, JP Nagar, Bengaluru</span>
   <span>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> · India channel partner of <a href="${VV}" rel="noopener">Venture Vertex LLC</a></span>
 </div></footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=${VER.js}" defer></script>
 </body>
 </html>
 `;
