@@ -7,26 +7,30 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const SRC = join(root, "src"), OUT = join(root, "docs");
 const SITE = "https://vertexdatabridge.com";
-const MAIL = { staffing: "staffing@vertexdatabridge.com" };
+const EMAIL = "staffing@vertexdatabridge.com";
+const JOBS = "https://jobs.vertexdatabridge.com";
+const VV = "https://www.venture-vertex.com";
 
+// [key, url, label]
 const NAV = [
-  ["talent", "/talent/", "Talent &amp; Staffing"],
-  ["careers", "/careers/", "Careers"],
-  ["services", "/services/", "Services"],
+  ["home", "/", "Home"],
+  ["staffing", "/staffing/", "Staffing"],
+  ["delivery", "/delivery/", "Delivery"],
   ["products", "/products/", "Products"],
-  ["campus", "/campus/", "Campus"],
+  ["careers", "/careers/", "Careers"],
   ["about", "/about/", "About"],
 ];
+const link = (p) => ([k, h, l]) => `<a href="${h}"${k === p.nav ? ' aria-current="page"' : ""}>${l}</a>`;
 
 const head = (p) => `<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
 <link rel="canonical" href="${SITE}${p.path}">
-<meta name="theme-color" content="#0B1029">
+<meta name="theme-color" content="#14244F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vertex Data Bridge">
 <meta property="og:title" content="${p.title}">
@@ -38,52 +42,42 @@ const head = (p) => `<!doctype html>
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Montserrat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"${SITE}","logo":"${SITE}/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"${MAIL.staffing}","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
+<script>document.documentElement.className="js"</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"${SITE}","logo":"${SITE}/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"${EMAIL}","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Vertex Data Bridge, home">
-      <img src="/assets/img/vdb-mark-light.png" alt="" width="40" height="28">
-      <span>VERTEX<small>DATA BRIDGE</small></span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">
-      ${NAV.map(([k, h, l]) => `<a href="${h}"${k === p.nav ? ' aria-current="page"' : ""}>${l}</a>`).join("\n      ")}
-      <a class="btn btn-gold" href="/contact/">Contact</a>
-    </nav>
-  </div>
-</header>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/" aria-label="Vertex Data Bridge, home"><img src="/assets/img/vdb-mark.png" alt="" width="44" height="31"><span>VERTEX<small>DATA BRIDGE</small></span></a>
+  <button class="burger" aria-expanded="false" aria-controls="topnav">Menu</button>
+  <nav class="topnav" id="topnav" aria-label="Main">
+    ${NAV.map(link(p)).join("\n    ")}
+    <a class="m-mail" href="mailto:${EMAIL}">Email ${EMAIL}</a>
+  </nav>
+  <a class="head-cta" href="mailto:${EMAIL}">Email us</a>
+</div></header>
 <main id="main">
 `;
 
-const foot = `</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="Vertex Data Bridge, home"><img src="/assets/img/vdb-mark-light.png" alt="" width="40" height="28"><span>VERTEX<small>DATA BRIDGE</small></span></a>
-        <p style="margin-top:16px">Bridging Data with Intelligence.<br>Talent, delivery and products from Bengaluru.</p>
-      </div>
-      <div><h4>Hire</h4><ul><li><a href="/talent/">Talent &amp; Staffing</a></li><li><a href="/services/">Services</a></li><li><a href="/products/">Products &amp; Platforms</a></li></ul></div>
-      <div><h4>Work with us</h4><ul><li><a href="/careers/">Open positions</a></li><li><a href="/campus/">Campus &amp; Internships</a></li><li><a href="/about/">About</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:${MAIL.staffing}">${MAIL.staffing}</a></li><li>ClayWorks, JP Nagar, Bengaluru</li></ul></div>
-    </div>
-    <div class="foot-base"><span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · Bengaluru, India</span><span>India channel partner of <a href="https://www.venture-vertex.com" rel="noopener">Venture Vertex LLC</a>, Dallas</span></div>
-  </div>
-</footer>
+const foot = (p) => `
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · ClayWorks, JP Nagar, Bengaluru</span>
+  <span>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> · India channel partner of <a href="${VV}" rel="noopener">Venture Vertex LLC</a></span>
+</div></footer>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
 `;
 
-// Tokens usable inside page bodies.
+// Tokens usable inside page bodies. {{MAIL:Subject text}} becomes a mailto link with that subject.
 const fill = (s) => s
-  .replaceAll("{{MAIL_STAFFING}}", MAIL.staffing)
-;
+  .replace(/\{\{MAIL:([^}]+)\}\}/g, (_, subj) => `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}`)
+  .replaceAll("{{EMAIL}}", EMAIL)
+  .replaceAll("{{JOBS}}", JOBS)
+  .replaceAll("{{VV}}", VV);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -96,8 +90,8 @@ for (const file of readdirSync(join(SRC, "pages")).filter((f) => f.endsWith(".ht
   const m = raw.match(/^<!--(\{.*?\})-->\s*/s);
   if (!m) throw new Error(`${file}: missing front matter`);
   const p = JSON.parse(m[1]);
-  const body = fill(raw.slice(m[0].length));
-  const html = head(p) + body + foot;
+  const html = fill(head(p) + raw.slice(m[0].length) + foot(p));
+  if (/\{\{/.test(html)) throw new Error(`${file}: unfilled token`);
   const dest = p.path === "/" ? join(OUT, "index.html")
     : p.path === "/404.html" ? join(OUT, "404.html")
     : join(OUT, p.path, "index.html");
