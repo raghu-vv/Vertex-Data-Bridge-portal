@@ -7,8 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const SRC = join(root, "src"), OUT = join(root, "docs");
 const SITE = "https://vertexdatabridge.com";
-const MAIL = { staffing: "staffing@vertexdatabridge.com", raghu: "raghu@vertexdatabridge.com" };
-const WA = "https://wa.me/919845985737";
+const MAIL = { staffing: "staffing@vertexdatabridge.com" };
 
 const NAV = [
   ["talent", "/talent/", "Talent &amp; Staffing"],
@@ -71,7 +70,7 @@ const foot = `</main>
       </div>
       <div><h4>Hire</h4><ul><li><a href="/talent/">Talent &amp; Staffing</a></li><li><a href="/services/">Services</a></li><li><a href="/products/">Products &amp; Platforms</a></li></ul></div>
       <div><h4>Work with us</h4><ul><li><a href="/careers/">Open positions</a></li><li><a href="/campus/">Campus &amp; Internships</a></li><li><a href="/about/">About</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:${MAIL.staffing}">${MAIL.staffing}</a></li><li><a href="${WA}" rel="noopener">WhatsApp +91 98459 85737</a></li><li>ClayWorks, JP Nagar, Bengaluru</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:${MAIL.staffing}">${MAIL.staffing}</a></li><li>ClayWorks, JP Nagar, Bengaluru</li></ul></div>
     </div>
     <div class="foot-base"><span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · Bengaluru, India</span><span>India channel partner of <a href="https://www.venture-vertex.com" rel="noopener">Venture Vertex LLC</a>, Dallas</span></div>
   </div>
@@ -84,8 +83,7 @@ const foot = `</main>
 // Tokens usable inside page bodies.
 const fill = (s) => s
   .replaceAll("{{MAIL_STAFFING}}", MAIL.staffing)
-  .replaceAll("{{MAIL_RAGHU}}", MAIL.raghu)
-  .replaceAll("{{WA}}", WA);
+;
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
