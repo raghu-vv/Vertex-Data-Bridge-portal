@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VDB Prototype P1 · Paper &amp; Ink</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root{--paper:#F7F5F0;--card:#FFFFFF;--ink:#1B2A60;--ink-2:#3E4A72;--ink-3:#6B7391;--rule:#E2DDD1;--teal:#177D8B;--teal-bg:#E6F1F2;--ochre:#A8620A;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:22px}
+h3{font-size:19px}
+p{margin:0}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+/* sidebar */
+.side{border-right:1px solid var(--rule);padding:28px 24px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.side .logo img{width:150px}
+.side nav{display:flex;flex-direction:column}
+.side nav a{color:var(--ink-2);text-decoration:none;padding:9px 12px;border-radius:6px;font-size:16px}
+.side nav a:hover{background:#EFECE4}
+.side nav a[aria-current]{background:var(--ink);color:#fff}
+.side .contact{margin-top:auto;font-size:14px;color:var(--ink-3)}
+.side .contact a{display:block;margin-top:4px;font-weight:600;word-break:break-all}
+/* main */
+main{padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px);max-width:1120px;width:100%}
+.kicker{font-size:14px;color:var(--ochre);font-weight:600;margin-bottom:12px}
+.sub{color:var(--ink-2);font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin-top:14px}
+.row{display:grid;gap:16px;margin-top:28px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 22px}
+.box p{color:var(--ink-2);font-size:16px;margin-top:6px}
+a.box{display:block;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.box:hover{border-color:var(--teal);box-shadow:0 2px 10px rgba(27,42,96,.08)}
+a.box h3::after{content:" →";color:var(--teal);font-family:var(--sans)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;font-size:16px}
+.btn:hover{background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.proof div{font-size:14px;color:var(--ink-3)}
+.proof b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:600}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tabs button{font:600 15px var(--sans);color:var(--ink-2);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.tags li{background:var(--teal-bg);color:#0F5560;border-radius:6px;padding:5px 10px;font-size:15px}
+.small{font-size:15px;color:var(--ink-3)}
+ol.steps{margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:16px}
+ol.steps li{margin:4px 0}
+.label{font-size:13px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.note{margin-top:20px;font-size:15px;color:var(--ink-3);border-left:3px solid var(--ochre);padding-left:12px}
+.sig{border-color:var(--ochre);background:#FBF6EE}
+.mobbar,.mobtop{display:none}
+@media (max-width:860px){
+  .layout{display:block}
+  .side{display:none}
+  .mobtop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
+  .mobtop img{width:112px}
+  .mobtop a.mail{font-size:14px;font-weight:600;text-decoration:none}
+  main{padding:22px 16px 92px}
+  .c2,.c3{grid-template-columns:1fr}
+  .row{margin-top:20px;gap:12px}
+  .home-tiles{grid-template-columns:1fr 1fr!important}
+  .home-tiles .box{padding:14px}
+  .home-tiles .box p{font-size:14px}
+  .mobbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+  .mobbar a{text-align:center;text-decoration:none;color:var(--ink-3);font-size:12.5px;font-weight:600;padding:10px 2px 12px}
+  .mobbar a[aria-current]{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+  .proof{gap:12px 24px}
+  .proof b{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="mobtop"><a href="#home"><img src="img/vdb-logo.png" alt="Vertex Data Bridge" style="width:56px"></a><a class="mail" id="mtop" href="#">Email us</a></div>
+<div class="layout">
+  <aside class="side">
+    <a class="logo" href="#home"><img src="img/vdb-logo.png" alt="Vertex Data Bridge"></a>
+    <nav id="sidenav"></nav>
+    <div class="contact">Write to us<a id="mside" href="#"></a><span style="display:block;margin-top:10px">ClayWorks, JP Nagar, Bengaluru</span></div>
+  </aside>
+  <main id="view"></main>
+</div>
+<nav class="mobbar" id="mobnav"></nav>
+<script src="content.js"></script>
+<script>
+var V = VDB;
+document.getElementById("sidenav").innerHTML = V.nav.map(function(n){return '<a data-nav="'+n[0]+'" href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
+document.getElementById("mobnav").innerHTML = V.nav.slice(1).map(function(n){return '<a data-nav="'+n[0]+'" href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
+var ms=document.getElementById("mside"); ms.href="mailto:"+V.email; ms.textContent=V.email;
+document.getElementById("mtop").href="mailto:"+V.email;
+
+function tags(a){return '<ul class="tags">'+a.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>';}
+function head(k,t,s){return (k?'<p class="kicker">'+k+'</p>':'')+'<h1>'+t+'</h1><p class="sub">'+s+'</p>';}
+
+var pages = {
+  home: function(){var h=V.home; return head(h.kicker,h.title,h.sub)+
+    '<div class="btns"><a class="btn" href="'+mail("Hiring requirement")+'">Share a requirement</a><a class="btn ghost" href="#careers">Looking for a job?</a></div>'+
+    '<div class="row c3 home-tiles">'+h.tiles.map(function(t){return '<a class="box" href="#'+t[0]+'"><h3>'+t[1]+'</h3><p>'+t[2]+'</p></a>';}).join("")+'</div>'+
+    '<div class="proof">'+h.proof.map(function(p){return '<div><b>'+p[0]+'</b>'+p[1]+'</div>';}).join("")+'</div>';},
+  staffing: function(){var s=V.staffing; return head("Staffing",s.title,s.sub)+
+    '<div class="row c2">'+s.models.map(function(m){return '<div class="box"><h3>'+m[0]+'</h3><p>'+m[1]+'</p></div>';}).join("")+'</div>'+
+    '<div class="row c2" style="align-items:start"><div class="box"><p class="label">Skill sets</p><div class="tabs" role="tablist">'+
+      s.tracks.map(function(t,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t[0]+'</button>';}).join("")+'</div><div id="trk">'+tags(s.tracks[0][1])+'</div></div>'+
+    '<div class="box"><p class="label">Domains</p>'+tags(s.domains)+'<p class="label" style="margin-top:18px">How we screen</p><ol class="steps">'+s.steps.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div></div>'+
+    '<div class="btns"><a class="btn" href="'+mail("Hiring requirement")+'">Share a requirement</a></div>';},
+  delivery: function(){var d=V.delivery; return head("Delivery",d.title,d.sub)+
+    '<div class="row c3"><div class="box sig"><h3>'+d.signature[0]+'</h3><p>'+d.signature[1]+'</p></div>'+
+    d.areas.map(function(a){return '<div class="box"><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div>';}).join("")+'</div>'+
+    '<div class="btns"><a class="btn" href="'+mail("Project enquiry")+'">Talk to us about a project</a></div>';},
+  products: function(){var p=V.products; return head("Products · with Venture Vertex",p.title,p.sub)+
+    '<div class="row c3">'+p.items.map(function(i){return '<div class="box"><p class="label">Built by Venture Vertex</p><h3 style="margin-top:6px">'+i[0]+'</h3><p style="color:var(--teal);font-weight:600">'+i[1]+'</p><p>'+i[2]+'</p><p style="margin-top:12px"><a href="'+V.vv+'/'+i[3]+'" rel="noopener">Details on venture-vertex.com ↗</a></p></div>';}).join("")+'</div>'+
+    '<div class="btns"><a class="btn" href="'+mail("Venture Vertex platforms in India")+'">Talk to us in India</a><a class="btn ghost" href="'+V.vv+'" rel="noopener">Visit Venture Vertex ↗</a></div>';},
+  careers: function(){var c=V.careers; return head("Careers",c.title,c.sub)+
+    '<div class="btns"><a class="btn" href="'+V.jobs+'" rel="noopener">See open positions</a><a class="btn ghost" href="'+mail("Profile: [your skill or role]")+'">Email my CV</a></div>'+
+    '<div class="row c2"><div class="box"><h3>What to send</h3><ol class="steps">'+c.include.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>'+
+    '<div class="box"><h3>Campus &amp; internships</h3><p>'+c.campus+'</p><p style="margin-top:12px"><a href="'+mail("Campus interest")+'">Register interest</a></p></div></div>'+
+    '<p class="note">'+c.warning+'</p>';},
+  about: function(){var a=V.about; return head("About",a.title,a.sub)+
+    '<div class="row c2">'+a.people.map(function(p){return '<div class="box"><h3>'+p[0]+'</h3><p style="color:var(--ochre);font-weight:600;font-size:14px">'+p[1]+'</p><p>'+p[2]+'</p></div>';}).join("")+'</div>'+
+    '<div class="row c3"><div class="box"><p class="label">Partners</p>'+tags(a.partners)+'</div><div class="box"><p class="label">Clients</p>'+tags(a.clients)+'</div>'+
+    '<div class="box"><p class="label">Company</p>'+a.company.map(function(k){return '<p><b style="color:var(--ink)">'+k[0]+':</b> '+k[1]+'</p>';}).join("")+'</div></div>';}
+};
+
+vdbRoute(function(id){
+  var v=document.getElementById("view"); v.innerHTML=pages[id]();
+  var tl=v.querySelector(".tabs");
+  if(tl) tl.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
+    tl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected", x===b);});
+    document.getElementById("trk").innerHTML=tags(V.staffing.tracks[+b.dataset.i][1]);});
+  document.title = (id==="home"?"":V.nav.find(function(n){return n[0]===id;})[1]+" · ")+"VDB Prototype P1 · Paper & Ink";
+});
+</script>
+</body>
+</html>

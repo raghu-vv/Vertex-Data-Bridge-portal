@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VDB Prototype P2 · Enterprise Bright</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+:root{--navy:#14244F;--navy-2:#1E3570;--teal:#177D8B;--teal-lt:#E3F2F3;--orange:#E8890C;--bg:#F4F6F9;--card:#fff;--text:#1d2640;--text-2:#4A5675;--line:#DDE3EC;
+  --head:Montserrat,system-ui,sans-serif;--body:"Noto Sans",system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.55 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.18;letter-spacing:-.005em;color:var(--navy)}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:17.5px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:44px}
+.logo span{font:700 16px/1 var(--head);letter-spacing:.16em;color:var(--navy)}
+.logo small{display:block;font:600 9px/1 var(--head);letter-spacing:.3em;color:var(--teal);margin-top:5px}
+nav.top{display:flex;gap:2px;margin-left:auto}
+nav.top a{color:var(--text-2);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-bottom:3px solid transparent}
+nav.top a:hover{color:var(--navy)}
+nav.top a[aria-current]{color:var(--navy);border-bottom-color:var(--orange)}
+.cta{background:var(--orange);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:6px;font-size:15px;white-space:nowrap}
+.cta:hover{background:#cf7800;color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:600 14px var(--body);color:var(--navy)}
+/* hero band */
+.band{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 55%,#185a74 100%);color:#fff}
+.band .wrap{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.band h1{color:#fff;max-width:24ch}
+.band .sub{color:#D3DBEE;max-width:64ch;margin-top:12px;font-size:clamp(16px,1.5vw,18px)}
+.band .crumb{font:600 13px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#8FD3DA;margin-bottom:10px}
+.band .btns{margin-top:22px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:6px;font-size:15.5px;background:var(--orange);color:#fff}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.line{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* content */
+.body{padding:clamp(20px,3vw,32px) 0 40px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card p{color:var(--text-2);font-size:15.5px;margin-top:6px}
+a.card{display:block;text-decoration:none;color:inherit;border-top:4px solid var(--teal);transition:transform .12s,box-shadow .12s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,36,79,.1)}
+a.card .more{display:block;margin-top:10px;font-weight:600;font-size:14.5px;color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.stats div{padding:14px 18px;border-right:1px solid var(--line);font-size:14px;color:var(--text-2)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 22px var(--head);color:var(--navy)}
+.seg{display:inline-flex;background:#E9EDF3;border-radius:8px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 14.5px var(--body);color:var(--text-2);padding:8px 14px;border-radius:6px;cursor:pointer}
+.seg button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.panel{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:10px 0 0}
+.chips li{background:var(--teal-lt);color:#0d5561;padding:5px 10px;border-radius:999px;font-size:14px}
+.k{font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+ol.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;padding:0;margin:10px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14.5px;color:var(--text-2)}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 12px var(--head);margin-right:8px}
+.sig{border-color:var(--orange);border-top:4px solid var(--orange)}
+.warn{background:#FFF6E8;border:1px solid #F3D29C;color:#6b4a10;border-radius:8px;padding:12px 14px;font-size:15px;margin-top:14px}
+footer{background:var(--navy);color:#B9C3DD;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:18px}
+footer a{color:#fff}
+@media (max-width:980px){
+  nav.top,.cta.hide-m{display:none}
+  .burger{display:block}
+  nav.top.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 14px}
+  nav.top.open a{border-bottom:1px solid var(--line);padding:12px 4px}
+  nav.top.open a[aria-current]{color:var(--orange)}
+  .g3,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  ol.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .g2,.g3{grid-template-columns:1fr}
+  .g5.tiles{grid-template-columns:1fr 1fr}
+  .g5.tiles a.card{padding:14px}
+  .g5.tiles a.card p{font-size:14px}
+  .g5.tiles a.card:last-child{grid-column:1/-1}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  ol.steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home"><img src="img/vdb-mark.png" alt=""><span>VERTEX<small>DATA BRIDGE</small></span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="topnav">Menu</button>
+  <nav class="top" id="topnav"></nav>
+  <a class="cta hide-m" id="hcta" href="#">Email us</a>
+</div></header>
+<main id="view"></main>
+<footer><div class="wrap"><span>Vertex Data Bridge · MSME (Udyam) registered · Bengaluru</span><span>Write to <a id="fmail" href="#"></a></span></div></footer>
+<script src="content.js"></script>
+<script>
+var V=VDB;
+document.getElementById("topnav").innerHTML=V.nav.map(function(n){return '<a data-nav="'+n[0]+'" href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
+document.getElementById("hcta").href="mailto:"+V.email;
+var fm=document.getElementById("fmail"); fm.href="mailto:"+V.email; fm.textContent=V.email;
+var bg=document.getElementById("burger"), tn=document.getElementById("topnav");
+bg.onclick=function(){var o=tn.classList.toggle("open"); bg.setAttribute("aria-expanded",o); bg.textContent=o?"Close":"Menu";};
+tn.onclick=function(){tn.classList.remove("open"); bg.setAttribute("aria-expanded",false); bg.textContent="Menu";};
+
+function chips(a){return '<ul class="chips">'+a.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>';}
+function band(crumb,t,s,btns){return '<section class="band"><div class="wrap">'+(crumb?'<p class="crumb">'+crumb+'</p>':'')+'<h1>'+t+'</h1><p class="sub">'+s+'</p>'+(btns?'<div class="btns">'+btns+'</div>':'')+'</div></section>';}
+function body(x){return '<section class="body"><div class="wrap">'+x+'</div></section>';}
+
+var pages={
+  home:function(){var h=V.home; return band(h.kicker,h.title,h.sub,'<a class="btn" href="'+mail("Hiring requirement")+'">Share a requirement</a><a class="btn light" href="#careers">Looking for a job?</a>')+
+    body('<div class="grid g5 tiles">'+h.tiles.map(function(t){return '<a class="card" href="#'+t[0]+'"><h3>'+t[1]+'</h3><p>'+t[2]+'</p><span class="more">Open →</span></a>';}).join("")+'</div>'+
+    '<div class="stats">'+h.proof.map(function(p){return '<div><b>'+p[0]+'</b>'+p[1]+'</div>';}).join("")+'</div>');},
+  staffing:function(){var s=V.staffing; return band("Staffing",s.title,s.sub,'<a class="btn" href="'+mail("Hiring requirement")+'">Share a requirement</a>')+
+    body('<div class="grid g2">'+s.models.map(function(m){return '<div class="card"><h3>'+m[0]+'</h3><p>'+m[1]+'</p></div>';}).join("")+'</div>'+
+    '<div class="card" style="margin-top:14px"><div class="seg" role="tablist">'+s.tracks.map(function(t,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t[0]+'</button>';}).join("")+
+      '<button role="tab" aria-selected="false" data-i="d">Domains</button></div><div class="panel" id="trk">'+chips(s.tracks[0][1])+'</div></div>'+
+    '<div class="card" style="margin-top:14px"><p class="k">How we screen</p><ol class="steps">'+s.steps.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>');},
+  delivery:function(){var d=V.delivery; return band("Delivery",d.title,d.sub,'<a class="btn" href="'+mail("Project enquiry")+'">Talk to us about a project</a>')+
+    body('<div class="grid g3"><div class="card sig"><p class="k" style="color:var(--orange)">Signature strength</p><h3 style="margin-top:4px">'+d.signature[0]+'</h3><p>'+d.signature[1]+'</p></div>'+
+    d.areas.map(function(a){return '<div class="card"><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div>';}).join("")+'</div>');},
+  products:function(){var p=V.products; return band("Products · with Venture Vertex",p.title,p.sub,'<a class="btn" href="'+mail("Venture Vertex platforms in India")+'">Talk to us in India</a><a class="btn light" href="'+V.vv+'" rel="noopener">venture-vertex.com ↗</a>')+
+    body('<div class="grid g3">'+p.items.map(function(i){return '<a class="card" href="'+V.vv+'/'+i[3]+'" rel="noopener"><p class="k">Built by Venture Vertex</p><h3 style="margin-top:4px;font-size:22px">'+i[0]+'</h3><p style="color:var(--teal);font-weight:600">'+i[1]+'</p><p>'+i[2]+'</p><span class="more">Details ↗</span></a>';}).join("")+'</div>');},
+  careers:function(){var c=V.careers; return band("Careers",c.title,c.sub,'<a class="btn" href="'+V.jobs+'" rel="noopener">See open positions</a><a class="btn light" href="'+mail("Profile: [your skill or role]")+'">Email my CV</a>')+
+    body('<div class="grid g2"><div class="card"><h3>What to send</h3>'+chips(c.include)+'</div><div class="card"><h3>Campus &amp; internships <span style="font:700 11px var(--head);background:var(--orange);color:#fff;padding:3px 7px;border-radius:4px;vertical-align:middle">SOON</span></h3><p>'+c.campus+'</p><p style="margin-top:8px"><a href="'+mail("Campus interest")+'">Register interest</a></p></div></div><div class="warn">'+c.warning+'</div>');},
+  about:function(){var a=V.about; return band("About",a.title,a.sub)+
+    body('<div class="grid g2">'+a.people.map(function(p){return '<div class="card"><h3>'+p[0]+'</h3><p class="k" style="margin-top:4px">'+p[1]+'</p><p>'+p[2]+'</p></div>';}).join("")+'</div>'+
+    '<div class="grid g3" style="margin-top:14px"><div class="card"><p class="k">Partners</p>'+chips(a.partners)+'</div><div class="card"><p class="k">Clients</p>'+chips(a.clients)+'</div><div class="card"><p class="k">Company</p>'+a.company.map(function(k){return '<p><b>'+k[0]+':</b> '+k[1]+'</p>';}).join("")+'</div></div>');}
+};
+vdbRoute(function(id){
+  var v=document.getElementById("view"); v.innerHTML=pages[id]();
+  var sg=v.querySelector(".seg");
+  if(sg) sg.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
+    sg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x===b);});
+    document.getElementById("trk").innerHTML=chips(b.dataset.i==="d"?V.staffing.domains:V.staffing.tracks[+b.dataset.i][1]);});
+  document.title=(id==="home"?"":V.nav.find(function(n){return n[0]===id;})[1]+" · ")+"VDB Prototype P2 · Enterprise Bright";
+});
+</script>
+</body>
+</html>
