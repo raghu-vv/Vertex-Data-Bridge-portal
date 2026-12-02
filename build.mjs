@@ -18,11 +18,13 @@ const FORM_ENDPOINT = "";
 
 const JOBS = "https://jobs.vertexdatabridge.com";
 // Staffing Advisor (VDB Talent Platform) is still in beta and jobs.vertexdatabridge.com isn't live.
-// Set to true once it is, and the greyed-out button becomes a real link.
+// Set to true once it is, and the "Launching soon" card on Products becomes a real link.
 const ADVISOR_LIVE = false;
-const ADVISOR = ADVISOR_LIVE
-  ? `<a class="btn" href="${JOBS}" rel="noopener">Open Staffing Advisor</a>`
-  : `<span class="btn disabled" aria-disabled="true">Launching soon</span>`;
+// Shown on the Products page: a "Launching soon" card now, a link card once live.
+const ADVISOR_TEXT = `<h3 style="margin-top:4px;font-size:22px">Staffing Advisor</h3><p class="accent">Talent matching</p><p>Employers post requirements; job seekers find openings matched to their skills.</p>`;
+const ADVISOR_CARD = ADVISOR_LIVE
+  ? `<a class="card" href="${JOBS}" rel="noopener"><p class="k">Vertex Data Bridge</p>${ADVISOR_TEXT}<span class="more">jobs.vertexdatabridge.com ↗</span></a>`
+  : `<div class="card soon-card"><p class="k">Vertex Data Bridge <span class="soon">LAUNCHING SOON</span></p>${ADVISOR_TEXT}</div>`;
 const VV = "https://www.venture-vertex.com";
 const VARC = "https://varc.live";
 const INFERPULSE = "https://inferpulse.live";
@@ -100,8 +102,7 @@ const fill = (s) => s
   .replaceAll("{{STAFFING}}", STAFFING)
   .replaceAll("{{CONTACT}}", CONTACT)
   .replaceAll("{{FORM_ENDPOINT}}", FORM_ENDPOINT)
-  .replaceAll("{{ADVISOR}}", ADVISOR)
-  .replaceAll("{{ADVISOR_CLASS}}", ADVISOR_LIVE ? "" : " off")
+  .replaceAll("{{ADVISOR_CARD}}", ADVISOR_CARD)
   .replaceAll("{{JOBS}}", JOBS)
   .replaceAll("{{VV}}", VV)
   .replaceAll("{{VARC}}", VARC)

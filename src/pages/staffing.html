@@ -42,24 +42,64 @@
           <div class="btns"><a class="btn" href="{{STAFF:Profile: [your skill or role]}}">Email my CV</a></div>
         </div>
         <div>
-          <div class="advisor{{ADVISOR_CLASS}}">
-            <p class="k">Staffing Advisor</p>
-            <p>Our matching tool: employers post requirements, job seekers find openings matched to their skills.</p>
-            <div class="btns">{{ADVISOR}}</div>
+          <div class="advisor">
+            <p class="k">Campus and early careers</p>
+            <p>Campus internships and early-career tracks in cloud, AI/ML and VLSI are coming soon.</p>
           </div>
-          <p class="small-note">Campus internships and early-career tracks in cloud, AI/ML and VLSI are coming soon. <b>We never ask candidates to pay a fee</b>; genuine emails come from @vertexdatabridge.com.</p>
+          <p class="small-note"><b>We never ask candidates to pay a fee</b>; genuine emails come from @vertexdatabridge.com. Want to see which skills we place? Open <a href="#skills">Skill sets we place</a>.</p>
         </div>
       </div>
     </div>
 
     <div class="panel" role="tabpanel" id="skills"><h4>Skill sets we place</h4>
-      <div class="skillgrid">
-        <div><b>AI &amp; Data</b><ul class="chips sm"><li>AI/ML engineering</li><li>GenAI and agents</li><li>LLM apps</li><li>Data engineering</li><li>Snowflake</li><li>Databricks</li><li>Analytics and BI</li></ul></div>
-        <div><b>Cloud &amp; DevOps</b><ul class="chips sm"><li>AWS, Azure, GCP, OCI</li><li>Kubernetes</li><li>OpenShift</li><li>DevOps and CI/CD</li><li>SRE</li><li>Install, patch, upgrade</li></ul></div>
-        <div><b>VLSI &amp; Silicon</b><ul class="chips sm"><li>VLSI</li><li>Embedded systems</li><li>IoT</li><li>ROCm and HIP</li><li>PyTorch</li><li>GPU infrastructure</li></ul></div>
-        <div><b>Enterprise Apps</b><ul class="chips sm"><li>Oracle ERP Cloud</li><li>Oracle HCM and SCM</li><li>OIC, VBCS, APEX</li><li>Dynamics 365</li><li>Power Platform</li><li>SAP / HANA</li><li>Salesforce</li></ul></div>
-        <div><b>Software Engineering</b><ul class="chips sm"><li>Angular, React</li><li>Java, Node.js, Go</li><li>Python</li><li>MERN, MEAN</li><li>React Native, Android, iOS</li><li>C, C++</li><li>SDET / QA</li></ul></div>
-        <div><b>Domains</b><ul class="chips sm"><li>Cloud infrastructure</li><li>CRM</li><li>ERP</li><li>SCM</li><li>Banking</li><li>Healthcare and life sciences</li><li>Retail</li><li>Manufacturing</li><li>Semiconductors</li><li>Energy</li></ul></div>
+      <div class="sx" data-to="{{STAFFING}}">
+        <div class="sx-top">
+          <p class="lead">40+ skill sets, legacy to modern. Pick an area or search, then tap a skill to hire for it or send your profile.</p>
+          <div class="sx-act" hidden aria-live="polite"><span>Selected: <b class="sx-pick"></b></span><a class="btn sx-hire" href="#">Hire for this skill</a><a class="btn light sx-have" href="#">I have this skill</a></div>
+          <input type="search" class="sx-q" placeholder="Search a skill, e.g. Kubernetes" aria-label="Search skill sets" autocomplete="off">
+        </div>
+        <div class="sx-body">
+          <div class="sx-cats" role="tablist" aria-label="Skill areas">
+            <button type="button" role="tab" data-cat="ai">AI &amp; Data<span>12</span></button>
+            <button type="button" role="tab" data-cat="cloud">Cloud &amp; DevOps<span>15</span></button>
+            <button type="button" role="tab" data-cat="vlsi">VLSI &amp; Silicon<span>7</span></button>
+            <button type="button" role="tab" data-cat="erp">Enterprise Apps<span>15</span></button>
+            <button type="button" role="tab" data-cat="sw">Software<span>14</span></button>
+            <button type="button" role="tab" data-cat="sec">Security<span>9</span></button>
+            <button type="button" role="tab" data-cat="dom">Domains<span>10</span></button>
+          </div>
+          <div class="sx-list">
+            <div class="sx-grp" data-cat="ai" role="tabpanel">
+              <h3 class="sx-h">AI &amp; Data</h3><p class="sx-desc">Building, training and running AI, and the data platforms under it.</p>
+              <ul class="chips sx-chips"><li><button type="button">AI/ML engineering</button></li><li><button type="button">GenAI and agents</button></li><li><button type="button">LLM apps (OpenAI, Claude, Gemini)</button></li><li><button type="button">LangChain</button></li><li><button type="button">Hugging Face</button></li><li><button type="button">IBM watsonx</button></li><li><button type="button">Data engineering</button></li><li><button type="button">Snowflake</button></li><li><button type="button">Databricks</button></li><li><button type="button">Apache Airflow</button></li><li><button type="button">Kafka</button></li><li><button type="button">Analytics and BI</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="cloud" role="tabpanel">
+              <h3 class="sx-h">Cloud &amp; DevOps</h3><p class="sx-desc">Public cloud, containers, automation and keeping systems up.</p>
+              <ul class="chips sx-chips"><li><button type="button">AWS</button></li><li><button type="button">Microsoft Azure</button></li><li><button type="button">Google Cloud</button></li><li><button type="button">OCI</button></li><li><button type="button">IBM Cloud</button></li><li><button type="button">Kubernetes (EKS, AKS, GKE)</button></li><li><button type="button">Red Hat OpenShift</button></li><li><button type="button">Docker</button></li><li><button type="button">Terraform</button></li><li><button type="button">Ansible</button></li><li><button type="button">CI/CD (Jenkins, GitLab, ArgoCD)</button></li><li><button type="button">SRE</button></li><li><button type="button">Observability (Prometheus, Grafana, Datadog)</button></li><li><button type="button">Build and release</button></li><li><button type="button">Life cycle management: install, patch, upgrade</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="vlsi" role="tabpanel">
+              <h3 class="sx-h">VLSI &amp; Silicon</h3><p class="sx-desc">Chip, embedded and GPU skills, including campus talent.</p>
+              <ul class="chips sx-chips"><li><button type="button">VLSI</button></li><li><button type="button">Embedded systems</button></li><li><button type="button">IoT</button></li><li><button type="button">ROCm</button></li><li><button type="button">HIP</button></li><li><button type="button">PyTorch</button></li><li><button type="button">GPU and AI infrastructure</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="erp" role="tabpanel">
+              <h3 class="sx-h">Enterprise Apps</h3><p class="sx-desc">ERP, HCM, SCM and CRM platforms, functional and technical.</p>
+              <ul class="chips sx-chips"><li><button type="button">Oracle ERP Cloud Financials</button></li><li><button type="button">Oracle SCM</button></li><li><button type="button">Oracle HCM</button></li><li><button type="button">Oracle PPM</button></li><li><button type="button">OIC</button></li><li><button type="button">BI Publisher</button></li><li><button type="button">VBCS</button></li><li><button type="button">APEX</button></li><li><button type="button">Dynamics 365 Finance</button></li><li><button type="button">Dynamics 365 Supply Chain</button></li><li><button type="button">Dynamics 365 Sales</button></li><li><button type="button">Power Platform</button></li><li><button type="button">SAP / HANA</button></li><li><button type="button">SAP automation</button></li><li><button type="button">Salesforce</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="sw" role="tabpanel">
+              <h3 class="sx-h">Software Engineering</h3><p class="sx-desc">Product engineering from front end to testing.</p>
+              <ul class="chips sx-chips"><li><button type="button">Java (Spring Boot)</button></li><li><button type="button">Python</button></li><li><button type="button">Node.js</button></li><li><button type="button">Go</button></li><li><button type="button">Angular</button></li><li><button type="button">React</button></li><li><button type="button">MERN / MEAN</button></li><li><button type="button">React Native</button></li><li><button type="button">Android</button></li><li><button type="button">iOS</button></li><li><button type="button">C, C++</button></li><li><button type="button">SDE</button></li><li><button type="button">SDET / QE automation</button></li><li><button type="button">Oracle, SQL, MongoDB</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="sec" role="tabpanel">
+              <h3 class="sx-h">Security &amp; Governance</h3><p class="sx-desc">Identity, secrets and compliance scanning.</p>
+              <ul class="chips sx-chips"><li><button type="button">Keycloak</button></li><li><button type="button">Okta</button></li><li><button type="button">Azure AD</button></li><li><button type="button">HashiCorp Vault</button></li><li><button type="button">CyberArk</button></li><li><button type="button">Trivy</button></li><li><button type="button">SonarQube</button></li><li><button type="button">Open Policy Agent</button></li><li><button type="button">Red Hat ACS</button></li></ul>
+            </div>
+            <div class="sx-grp" data-cat="dom" role="tabpanel">
+              <h3 class="sx-h">Domains</h3><p class="sx-desc">Industries and business areas our people have worked in.</p>
+              <ul class="chips sx-chips"><li><button type="button">Cloud infrastructure</button></li><li><button type="button">CRM</button></li><li><button type="button">ERP</button></li><li><button type="button">SCM</button></li><li><button type="button">Banking and financial services</button></li><li><button type="button">Healthcare and life sciences</button></li><li><button type="button">Retail</button></li><li><button type="button">Manufacturing</button></li><li><button type="button">Semiconductors</button></li><li><button type="button">Energy</button></li></ul>
+            </div>
+            <p class="sx-none" hidden>No match in our list yet. We may still have the right person: <a href="{{STAFF:Skill enquiry}}">email staffing@</a>.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

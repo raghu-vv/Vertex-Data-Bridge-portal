@@ -29,6 +29,57 @@
     fromHash();
   });
 
+  // Skills explorer: pick an area, search across all areas, tap a skill for hire / profile email links.
+  document.querySelectorAll(".sx").forEach(function (sx) {
+    var to = sx.getAttribute("data-to");
+    var cats = sx.querySelectorAll(".sx-cats button"), grps = sx.querySelectorAll(".sx-grp");
+    var q = sx.querySelector(".sx-q"), none = sx.querySelector(".sx-none");
+    var lead = sx.querySelector(".sx-top .lead"), act = sx.querySelector(".sx-act"), pick = sx.querySelector(".sx-pick");
+    var hire = sx.querySelector(".sx-hire"), have = sx.querySelector(".sx-have");
+    var chips = sx.querySelectorAll(".sx-chips li");
+    var current = 0;
+    function mail(subj) { return "mailto:" + to + "?subject=" + encodeURIComponent(subj); }
+    function area(i) {
+      current = i;
+      cats.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      grps.forEach(function (g, j) { g.hidden = j !== i; });
+      chips.forEach(function (c) { c.hidden = false; c.classList.remove("hit"); });
+      sx.classList.remove("searching");
+      none.hidden = true;
+    }
+    cats.forEach(function (b, i) { b.addEventListener("click", function () { q.value = ""; area(i); }); });
+    q.addEventListener("input", function () {
+      var t = q.value.trim().toLowerCase();
+      if (!t) { area(current); return; }
+      var any = false;
+      sx.classList.add("searching");
+      cats.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      grps.forEach(function (g) {
+        var n = 0;
+        g.querySelectorAll(".sx-chips li").forEach(function (c) {
+          var m = c.textContent.toLowerCase().indexOf(t) > -1;
+          c.hidden = !m; c.classList.toggle("hit", m); if (m) n++;
+        });
+        g.hidden = n === 0; if (n) any = true;
+      });
+      none.hidden = any;
+    });
+    chips.forEach(function (c) {
+      c.querySelector("button").addEventListener("click", function () {
+        chips.forEach(function (x) { x.classList.remove("on"); });
+        c.classList.add("on");
+        var s = c.textContent, domain = c.closest(".sx-grp").getAttribute("data-cat") === "dom";
+        pick.textContent = s;
+        hire.textContent = domain ? "Hire with this domain" : "Hire for this skill";
+        have.textContent = domain ? "I've worked in this domain" : "I have this skill";
+        hire.href = mail("Hiring requirement: " + s);
+        have.href = mail("Profile: " + s);
+        act.hidden = false; lead.hidden = true;
+      });
+    });
+    area(0);
+  });
+
   // Contact form. Topic decides the inbox: staffing and job profiles go to staffing@, the rest to contact@.
   var f = document.getElementById("enquiry");
   if (!f) return;
