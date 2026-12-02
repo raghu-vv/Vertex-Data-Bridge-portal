@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=37a0bf24">
+<link rel="stylesheet" href="/assets/css/site.css?v=b924b5b9">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"https://vertexdatabridge.com","logo":"https://vertexdatabridge.com/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"contact@vertexdatabridge.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
 </head>
@@ -41,56 +41,65 @@
   <p class="crumb">Staffing Services</p>
   <h1>Staffing that works both ways.</h1>
   <p class="sub">Employers get engineers screened by engineers, against evidence of real work. Job seekers get matched to roles that fit their skills, whatever their branch.</p>
-  <div class="btns"><a class="btn" href="#employers">I'm hiring</a><a class="btn light" href="#jobseekers">I'm looking for a job</a></div>
 </div></section>
 
 <section class="body"><div class="wrap">
-  <div class="grid g2">
-    <div class="card" id="employers">
-      <div class="side-head"><span class="who">For employers</span></div>
-      <h2>Hire for specific requirements</h2>
-      <div class="models">
-        <div><b>Full-time</b>Permanent hires matched to role and team</div>
-        <div><b>Contract</b>Skilled engineers, no long-term commitment</div>
-        <div><b>Project-based</b>Hand-picked teams for a defined outcome</div>
+  <div class="card tabset">
+    <div class="seg" role="tablist" aria-label="Staffing services">
+      <button type="button" role="tab">For employers</button>
+      <button type="button" role="tab">For job seekers</button>
+      <button type="button" role="tab">Skill sets we place</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="employers"><h4>For employers</h4>
+      <div class="two">
+        <div>
+          <h2>Hire for specific requirements</h2>
+          <div class="models">
+            <div><b>Full-time</b>Permanent hires matched to role and team</div>
+            <div><b>Contract</b>Skilled engineers, no long-term commitment</div>
+            <div><b>Project-based</b>Hand-picked teams for a defined outcome</div>
+          </div>
+          <div class="btns"><a class="btn" href="mailto:staffing@vertexdatabridge.com?subject=Hiring%20requirement">Share a requirement</a></div>
+        </div>
+        <div>
+          <p class="k">How we screen</p>
+          <ul class="ticks"><li>We agree a skills checklist with you</li><li>An engineer screens each profile for evidence of real work</li><li>A technical call with the candidate</li><li>You get a shortlist with reasons</li></ul>
+          <p class="small-note">40+ skill sets across AI, cloud, VLSI, enterprise apps and software engineering. See <a href="#skills" data-tab="skills">Skill sets we place</a>.</p>
+        </div>
       </div>
-      <p class="k" style="margin-top:16px">How we screen</p>
-      <ul class="ticks"><li>We agree a skills checklist with you</li><li>An engineer screens each profile for evidence</li><li>A technical call with the candidate</li><li>You get a shortlist with reasons</li></ul>
-      <div class="btns"><a class="btn" href="mailto:staffing@vertexdatabridge.com?subject=Hiring%20requirement">Share a requirement</a></div>
     </div>
 
-    <div class="card" id="jobseekers">
-      <div class="side-head"><span class="who seeker">For job seekers</span></div>
-      <h2>Find a role that fits your skills</h2>
-      <p>Full-time and contract roles in AI, cloud, VLSI, enterprise apps and software engineering. Freshers and career-changers are welcome: show us what you've built.</p>
-      <p class="k" style="margin-top:16px">What to send</p>
-      <ul class="ticks"><li>Your CV and the role or skills you want</li><li>Years of experience and notice period</li><li>Your city, and whether you'll relocate</li></ul>
-      <div class="btns"><a class="btn" href="mailto:staffing@vertexdatabridge.com?subject=Profile%3A%20%5Byour%20skill%20or%20role%5D">Email my CV</a></div>
-      <p class="small" style="margin-top:12px;font-size:14px">Campus internships and early-career tracks in cloud, AI/ML and VLSI are coming soon. We never ask candidates to pay a fee.</p>
+    <div class="panel" role="tabpanel" id="jobseekers"><h4>For job seekers</h4>
+      <div class="two">
+        <div>
+          <h2>Find a role that fits your skills</h2>
+          <p class="lead">Full-time and contract roles across AI, cloud, VLSI, enterprise apps and software. Freshers welcome: show us what you've built.</p>
+          <p class="k" style="margin-top:14px">What to send</p>
+          <ul class="ticks"><li>Your CV and the role or skills you want</li><li>Years of experience and notice period</li><li>Your city, and whether you'll relocate</li></ul>
+          <div class="btns"><a class="btn" href="mailto:staffing@vertexdatabridge.com?subject=Profile%3A%20%5Byour%20skill%20or%20role%5D">Email my CV</a></div>
+        </div>
+        <div>
+          <div class="advisor off">
+            <p class="k">Staffing Advisor</p>
+            <p>Our matching tool: employers post requirements, job seekers find openings matched to their skills.</p>
+            <div class="btns"><span class="btn disabled" aria-disabled="true">Launching soon</span></div>
+          </div>
+          <p class="small-note">Campus internships and early-career tracks in cloud, AI/ML and VLSI are coming soon. <b>We never ask candidates to pay a fee</b>; genuine emails come from @vertexdatabridge.com.</p>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card mt advisor">
-    <div><p class="k">Staffing Advisor <span class="soon">LAUNCHING SOON</span></p><p style="color:var(--text);margin-top:4px">Our matching tool: employers post requirements, job seekers find openings matched to their skills.</p></div>
-    <a class="btn" href="https://jobs.vertexdatabridge.com" rel="noopener">Open Staffing Advisor</a>
-  </div>
-
-  <div class="card mt tabset">
-    <div class="side-head"><h2>Skill sets we place</h2><span style="color:var(--text-2);font-size:14.5px">40+ skill sets, legacy to modern</span></div>
-    <div class="seg mt" role="tablist" aria-label="Skill sets">
-      <button type="button" role="tab">AI &amp; Data</button>
-      <button type="button" role="tab">Cloud &amp; DevOps</button>
-      <button type="button" role="tab">VLSI &amp; Silicon</button>
-      <button type="button" role="tab">Enterprise Apps</button>
-      <button type="button" role="tab">Software Engineering</button>
-      <button type="button" role="tab">Domains</button>
+    <div class="panel" role="tabpanel" id="skills"><h4>Skill sets we place</h4>
+      <div class="skillgrid">
+        <div><b>AI &amp; Data</b><ul class="chips sm"><li>AI/ML engineering</li><li>GenAI and agents</li><li>LLM apps</li><li>Data engineering</li><li>Snowflake</li><li>Databricks</li><li>Analytics and BI</li></ul></div>
+        <div><b>Cloud &amp; DevOps</b><ul class="chips sm"><li>AWS, Azure, GCP, OCI</li><li>Kubernetes</li><li>OpenShift</li><li>DevOps and CI/CD</li><li>SRE</li><li>Install, patch, upgrade</li></ul></div>
+        <div><b>VLSI &amp; Silicon</b><ul class="chips sm"><li>VLSI</li><li>Embedded systems</li><li>IoT</li><li>ROCm and HIP</li><li>PyTorch</li><li>GPU infrastructure</li></ul></div>
+        <div><b>Enterprise Apps</b><ul class="chips sm"><li>Oracle ERP Cloud</li><li>Oracle HCM and SCM</li><li>OIC, VBCS, APEX</li><li>Dynamics 365</li><li>Power Platform</li><li>SAP / HANA</li><li>Salesforce</li></ul></div>
+        <div><b>Software Engineering</b><ul class="chips sm"><li>Angular, React</li><li>Java, Node.js, Go</li><li>Python</li><li>MERN, MEAN</li><li>React Native, Android, iOS</li><li>C, C++</li><li>SDET / QA</li></ul></div>
+        <div><b>Domains</b><ul class="chips sm"><li>Cloud infrastructure</li><li>CRM</li><li>ERP</li><li>SCM</li><li>Banking</li><li>Healthcare and life sciences</li><li>Retail</li><li>Manufacturing</li><li>Semiconductors</li><li>Energy</li></ul></div>
+      </div>
     </div>
-    <div class="panel" role="tabpanel"><h4>AI &amp; Data</h4><ul class="chips"><li>AI/ML engineering</li><li>GenAI and agents</li><li>LLM apps (OpenAI, Claude, Gemini)</li><li>Data engineering</li><li>Snowflake</li><li>Databricks</li><li>Analytics and BI</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Cloud &amp; DevOps</h4><ul class="chips"><li>Cloud engineers (AWS, Azure, GCP, OCI)</li><li>Kubernetes and OpenShift</li><li>DevOps and CI/CD</li><li>SRE</li><li>Build and release</li><li>Life cycle management: install, patch, upgrade</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>VLSI &amp; Silicon</h4><ul class="chips"><li>VLSI</li><li>Embedded systems</li><li>IoT</li><li>ROCm and HIP</li><li>PyTorch</li><li>GPU and AI infrastructure</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Enterprise Apps</h4><ul class="chips"><li>Oracle ERP Cloud: Financials, SCM, HCM, PPM</li><li>OIC, BI Publisher, VBCS, APEX</li><li>Dynamics 365 Finance and Supply Chain</li><li>Power Platform</li><li>SAP / HANA</li><li>Salesforce</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Software Engineering</h4><ul class="chips"><li>Front end: Angular, React</li><li>Back end: Java, Node.js, Python, Go</li><li>Full stack: MERN, MEAN</li><li>Mobile: React Native, Android, iOS</li><li>Systems: C, C++</li><li>SDET / QA automation</li><li>Databases: Oracle, SQL, MongoDB</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Domains</h4><ul class="chips"><li>Cloud infrastructure</li><li>CRM</li><li>ERP</li><li>SCM</li><li>Banking and financial services</li><li>Healthcare and life sciences</li><li>Retail</li><li>Manufacturing</li><li>Semiconductors</li><li>Energy</li></ul></div>
   </div>
 </div></section>
 
@@ -99,6 +108,6 @@
   <span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · Bengaluru, India</span>
   <span>General: <a href="mailto:contact@vertexdatabridge.com">contact@vertexdatabridge.com</a> · Staffing &amp; jobs: <a href="mailto:staffing@vertexdatabridge.com">staffing@vertexdatabridge.com</a></span>
 </div></footer>
-<script src="/assets/js/site.js?v=9669ad2b" defer></script>
+<script src="/assets/js/site.js?v=11fe152b" defer></script>
 </body>
 </html>

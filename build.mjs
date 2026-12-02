@@ -17,6 +17,12 @@ const CONTACT = "contact@vertexdatabridge.com";
 const FORM_ENDPOINT = "";
 
 const JOBS = "https://jobs.vertexdatabridge.com";
+// Staffing Advisor (VDB Talent Platform) is still in beta and jobs.vertexdatabridge.com isn't live.
+// Set to true once it is, and the greyed-out button becomes a real link.
+const ADVISOR_LIVE = false;
+const ADVISOR = ADVISOR_LIVE
+  ? `<a class="btn" href="${JOBS}" rel="noopener">Open Staffing Advisor</a>`
+  : `<span class="btn disabled" aria-disabled="true">Launching soon</span>`;
 const VV = "https://www.venture-vertex.com";
 const VARC = "https://varc.live";
 const INFERPULSE = "https://inferpulse.live";
@@ -94,6 +100,8 @@ const fill = (s) => s
   .replaceAll("{{STAFFING}}", STAFFING)
   .replaceAll("{{CONTACT}}", CONTACT)
   .replaceAll("{{FORM_ENDPOINT}}", FORM_ENDPOINT)
+  .replaceAll("{{ADVISOR}}", ADVISOR)
+  .replaceAll("{{ADVISOR_CLASS}}", ADVISOR_LIVE ? "" : " off")
   .replaceAll("{{JOBS}}", JOBS)
   .replaceAll("{{VV}}", VV)
   .replaceAll("{{VARC}}", VARC)

@@ -16,7 +16,17 @@
       panels.forEach(function (p, j) { p.hidden = j !== i; });
     }
     btns.forEach(function (x, i) { x.addEventListener("click", function () { show(i); }); });
-    show(0);
+    // A link to #panel-id (from another page or inside this one) opens that tab.
+    function fromHash() {
+      var id = location.hash.slice(1), hit = 0;
+      var found = false;
+      panels.forEach(function (p, j) { if (id && p.id === id) { hit = j; found = true; } });
+      show(hit);
+      // Land on the tab buttons, not inside the panel, so visitors see where they are.
+      if (found) setTimeout(function () { set.scrollIntoView({ block: "start" }); }, 80);
+    }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
   });
 
   // Contact form. Topic decides the inbox: staffing and job profiles go to staffing@, the rest to contact@.
