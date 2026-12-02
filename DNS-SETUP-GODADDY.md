@@ -11,7 +11,7 @@ You make these changes yourself in GoDaddy. Allow about 20 minutes, then up to a
 1. The site is pushed to GitHub and **Settings → Pages** is set to *Deploy from a branch*, branch `main`, folder `/docs`.
 2. In **Settings → Pages → Custom domain**, type `vertexdatabridge.com` and save. (The `docs/CNAME` file already contains this.)
 3. Optional but recommended: in your GitHub account go to **Settings → Pages → Add a domain** and verify `vertexdatabridge.com`. GitHub then gives you one TXT record to **add** (don't replace any existing TXT). This stops anyone else claiming the domain on GitHub.
-4. Note your GitHub username. Below it's written as `<github-user>`.
+4. The repo is `raghu-vv/Vertex-Data-Bridge-portal`, so the GitHub username below is `raghu-vv`.
 
 ## Step 1: take a screenshot of the current DNS
 
@@ -40,9 +40,9 @@ There must be exactly these four **A** records for `@`, and no other A record fo
 
 | Type | Name | Value | TTL |
 |---|---|---|---|
-| CNAME | www | `<github-user>.github.io` | 1 hour |
+| CNAME | www | `raghu-vv.github.io` | 1 hour |
 
-GoDaddy usually already has `www` → `@`. Edit it to `<github-user>.github.io` (no `https://`, no repo name, and no trailing path). GitHub will redirect `www` to the apex automatically.
+GoDaddy usually already has `www` → `@`. Edit it to `raghu-vv.github.io` (no `https://`, no repo name, and no trailing path). GitHub will redirect `www` to the apex automatically.
 
 ## Step 5: leave these alone
 
