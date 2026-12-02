@@ -40,6 +40,7 @@ const NAV = [
   ["products", "/products/", "Products"],
   ["delivery", "/delivery/", "Delivery"],
   ["staffing", "/staffing/", "Staffing Services"],
+  ["company", "/company/", "Company"],
   ["contact", "/contact/", "Contact Us"],
 ];
 const link = (p) => ([k, h, l]) => `<a href="${h}"${k === p.nav ? ' aria-current="page"' : ""}>${l}</a>`;
