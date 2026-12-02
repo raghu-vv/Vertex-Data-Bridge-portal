@@ -53,11 +53,16 @@ GoDaddy usually already has `www` → `@`. Edit it to `<github-user>.github.io` 
 
 ## Step 6: later, the jobs subdomain
 
-When the Staffing Advisor is live on Vercel, add:
+The Staffing Advisor is hosted on GitHub Pages too, from its own public site repo, with Supabase behind it. Its full checklist is in the VDB Talent Platform project (`staffing-app/app/docs/DEPLOY.md`). When that checklist reaches the DNS step, add:
 
-| Type | Name | Value |
-|---|---|---|
-| CNAME | jobs | the value Vercel shows (usually `cname.vercel-dns.com`) |
+| Type | Name | Value | TTL |
+|---|---|---|---|
+| CNAME | jobs | `raghu-vv.github.io` | 1 hour |
+
+- No `https://`, no repo name, and no trailing path. The value is the GitHub account that owns the Advisor's site repo (`raghu-vv` in DEPLOY.md). If that changes, use `<that-account>.github.io`.
+- In the Advisor's site repo → **Settings → Pages**, set the custom domain to `jobs.vertexdatabridge.com` and tick **Enforce HTTPS** once it's offered.
+- Like step 4, this adds a record only. MX and TXT stay as they are.
+- Then switch the website's button on: in `build.mjs` set `ADVISOR_LIVE = true`, run `node build.mjs`, and commit. "Launching soon" becomes an "Open Staffing Advisor" link.
 
 ## Step 7: check and switch on HTTPS
 
