@@ -9,4 +9,5 @@ Static site for **vertexdatabridge.com**, hosted on GitHub Pages from the `docs/
 - Preview: `python -m http.server 8471 --directory docs`, then open http://localhost:8471
 - DNS: see `DNS-SETUP-GODADDY.md`.
 - `mockups/` and `prototypes/` hold the earlier design options (P2 was chosen). Prototypes preview: `python -m http.server 8472 --directory prototypes`.
-- Contact on the site is only staffing@vertexdatabridge.com (set in `build.mjs`).
+- Email routing (set in `build.mjs`): recruitment and job seeking go to staffing@, everything else to contact@. The Contact Us form opens the visitor's email app; set `FORM_ENDPOINT` (e.g. Formspree) to send it directly instead.
+- Tag `v1-p2` is the earlier version (with About and Careers pages).

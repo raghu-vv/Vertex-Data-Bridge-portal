@@ -8,21 +8,31 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const SRC = join(root, "src"), OUT = join(root, "docs");
 const SITE = "https://vertexdatabridge.com";
-const EMAIL = "staffing@vertexdatabridge.com";
+
+// Email routing: recruitment and job seeking go to staffing@, everything else to contact@.
+const STAFFING = "staffing@vertexdatabridge.com";
+const CONTACT = "contact@vertexdatabridge.com";
+// Optional: a form service endpoint (e.g. Formspree "https://formspree.io/f/xxxx").
+// Empty means the contact form opens the visitor's email app with the message filled in.
+const FORM_ENDPOINT = "";
+
+const JOBS = "https://jobs.vertexdatabridge.com";
+const VV = "https://www.venture-vertex.com";
+const VARC = "https://varc.live";
+const INFERPULSE = "https://inferpulse.live";
+const SAFETYSIGNAL = "https://safetysignal.ai";
+
 // Short content hashes, added to asset links so browsers fetch fresh CSS/JS after every change.
 const ver = (f) => createHash("sha1").update(readFileSync(join(SRC, "assets", f))).digest("hex").slice(0, 8);
 const VER = { css: ver("css/site.css"), js: ver("js/site.js") };
-const JOBS = "https://jobs.vertexdatabridge.com";
-const VV = "https://www.venture-vertex.com";
 
-// [key, url, label]
+// [key, url, label] in the order the owner asked for.
 const NAV = [
   ["home", "/", "Home"],
-  ["staffing", "/staffing/", "Staffing"],
-  ["delivery", "/delivery/", "Delivery"],
   ["products", "/products/", "Products"],
-  ["careers", "/careers/", "Careers"],
-  ["about", "/about/", "About"],
+  ["delivery", "/delivery/", "Delivery"],
+  ["staffing", "/staffing/", "Staffing Services"],
+  ["contact", "/contact/", "Contact Us"],
 ];
 const link = (p) => ([k, h, l]) => `<a href="${h}"${k === p.nav ? ' aria-current="page"' : ""}>${l}</a>`;
 
@@ -49,7 +59,7 @@ const head = (p) => `<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v=${VER.css}">
 <script>document.documentElement.className="js"</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"${SITE}","logo":"${SITE}/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"${EMAIL}","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vertex Data Bridge","url":"${SITE}","logo":"${SITE}/assets/img/icon-192.png","slogan":"Bridging Data with Intelligence","email":"${CONTACT}","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,30 +68,37 @@ const head = (p) => `<!doctype html>
   <button class="burger" aria-expanded="false" aria-controls="topnav">Menu</button>
   <nav class="topnav" id="topnav" aria-label="Main">
     ${NAV.map(link(p)).join("\n    ")}
-    <a class="m-mail" href="mailto:${EMAIL}">Email ${EMAIL}</a>
   </nav>
-  <a class="head-cta" href="mailto:${EMAIL}">Email us</a>
 </div></header>
 <main id="main">
 `;
 
-const foot = (p) => `
+const foot = () => `
 </main>
 <footer class="site-foot"><div class="wrap">
-  <span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · ClayWorks, JP Nagar, Bengaluru</span>
-  <span>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> · India channel partner of <a href="${VV}" rel="noopener">Venture Vertex LLC</a></span>
+  <span>© 2026 Vertex Data Bridge · MSME (Udyam) registered · Bengaluru, India</span>
+  <span>General: <a href="mailto:${CONTACT}">${CONTACT}</a> · Staffing &amp; jobs: <a href="mailto:${STAFFING}">${STAFFING}</a></span>
 </div></footer>
 <script src="/assets/js/site.js?v=${VER.js}" defer></script>
 </body>
 </html>
 `;
 
-// Tokens usable inside page bodies. {{MAIL:Subject text}} becomes a mailto link with that subject.
+// Tokens usable inside page bodies.
+//   {{STAFF:Subject}} / {{ASK:Subject}}  -> mailto links to staffing@ / contact@ with that subject
+//   {{STAFFING}} {{CONTACT}}             -> the two addresses
+const mailto = (to, subj) => `mailto:${to}?subject=${encodeURIComponent(subj)}`;
 const fill = (s) => s
-  .replace(/\{\{MAIL:([^}]+)\}\}/g, (_, subj) => `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}`)
-  .replaceAll("{{EMAIL}}", EMAIL)
+  .replace(/\{\{STAFF:([^}]+)\}\}/g, (_, subj) => mailto(STAFFING, subj))
+  .replace(/\{\{ASK:([^}]+)\}\}/g, (_, subj) => mailto(CONTACT, subj))
+  .replaceAll("{{STAFFING}}", STAFFING)
+  .replaceAll("{{CONTACT}}", CONTACT)
+  .replaceAll("{{FORM_ENDPOINT}}", FORM_ENDPOINT)
   .replaceAll("{{JOBS}}", JOBS)
-  .replaceAll("{{VV}}", VV);
+  .replaceAll("{{VV}}", VV)
+  .replaceAll("{{VARC}}", VARC)
+  .replaceAll("{{INFERPULSE}}", INFERPULSE)
+  .replaceAll("{{SAFETYSIGNAL}}", SAFETYSIGNAL);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });

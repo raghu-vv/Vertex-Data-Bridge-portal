@@ -1,36 +1,57 @@
-<!--{"path":"/staffing/","nav":"staffing","title":"Staffing | Vertex Data Bridge","desc":"Full-time and contract engineers in AI and data, cloud and DevOps, VLSI and silicon, Oracle and Microsoft ERP, and software engineering and QA, screened by engineers."}-->
+<!--{"path":"/staffing/","nav":"staffing","title":"Staffing Services | Vertex Data Bridge","desc":"Staffing services that work both ways: employers get engineers screened by engineers for full-time, contract and project roles; job seekers get matched to roles that fit their skills."}-->
 <section class="band sm"><div class="wrap">
-  <p class="crumb">Staffing</p>
-  <h1>Engineers for full-time and contract roles.</h1>
-  <p class="sub">Every profile is screened by an engineer against what the role needs. We look for evidence of real work, not keyword matches.</p>
-  <div class="btns"><a class="btn" href="{{MAIL:Hiring requirement}}">Share a requirement</a></div>
+  <p class="crumb">Staffing Services</p>
+  <h1>Staffing that works both ways.</h1>
+  <p class="sub">Employers get engineers screened by engineers, against evidence of real work. Job seekers get matched to roles that fit their skills, whatever their branch.</p>
+  <div class="btns"><a class="btn" href="#employers">I'm hiring</a><a class="btn light" href="#jobseekers">I'm looking for a job</a></div>
 </div></section>
 
 <section class="body"><div class="wrap">
   <div class="grid g2">
-    <div class="card"><h3>Full-time hiring</h3><p>Permanent hires matched to the role, the team and how you work.</p></div>
-    <div class="card"><h3>Contract staffing</h3><p>Skilled engineers for a project or a peak, for as long as you need them, without a long-term commitment.</p></div>
+    <div class="card" id="employers">
+      <div class="side-head"><span class="who">For employers</span></div>
+      <h2>Hire for specific requirements</h2>
+      <div class="models">
+        <div><b>Full-time</b>Permanent hires matched to role and team</div>
+        <div><b>Contract</b>Skilled engineers, no long-term commitment</div>
+        <div><b>Project-based</b>Hand-picked teams for a defined outcome</div>
+      </div>
+      <p class="k" style="margin-top:16px">How we screen</p>
+      <ul class="ticks"><li>We agree a skills checklist with you</li><li>An engineer screens each profile for evidence</li><li>A technical call with the candidate</li><li>You get a shortlist with reasons</li></ul>
+      <div class="btns"><a class="btn" href="{{STAFF:Hiring requirement}}">Share a requirement</a></div>
+    </div>
+
+    <div class="card" id="jobseekers">
+      <div class="side-head"><span class="who seeker">For job seekers</span></div>
+      <h2>Find a role that fits your skills</h2>
+      <p>Full-time and contract roles in AI, cloud, VLSI, enterprise apps and software engineering. Freshers and career-changers are welcome: show us what you've built.</p>
+      <p class="k" style="margin-top:16px">What to send</p>
+      <ul class="ticks"><li>Your CV and the role or skills you want</li><li>Years of experience and notice period</li><li>Your city, and whether you'll relocate</li></ul>
+      <div class="btns"><a class="btn" href="{{STAFF:Profile: [your skill or role]}}">Email my CV</a></div>
+      <p class="small" style="margin-top:12px;font-size:14px">Campus internships and early-career tracks in cloud, AI/ML and VLSI are coming soon. We never ask candidates to pay a fee.</p>
+    </div>
+  </div>
+
+  <div class="card mt advisor">
+    <div><p class="k">Staffing Advisor <span class="soon">LAUNCHING SOON</span></p><p style="color:var(--text);margin-top:4px">Our matching tool: employers post requirements, job seekers find openings matched to their skills.</p></div>
+    <a class="btn" href="{{JOBS}}" rel="noopener">Open Staffing Advisor</a>
   </div>
 
   <div class="card mt tabset">
-    <div class="seg" role="tablist" aria-label="Skill sets">
+    <div class="side-head"><h2>Skill sets we place</h2><span style="color:var(--text-2);font-size:14.5px">40+ skill sets, legacy to modern</span></div>
+    <div class="seg mt" role="tablist" aria-label="Skill sets">
       <button type="button" role="tab">AI &amp; Data</button>
       <button type="button" role="tab">Cloud &amp; DevOps</button>
       <button type="button" role="tab">VLSI &amp; Silicon</button>
-      <button type="button" role="tab">Enterprise apps</button>
-      <button type="button" role="tab">Engineering &amp; QA</button>
+      <button type="button" role="tab">Enterprise Apps</button>
+      <button type="button" role="tab">Software Engineering</button>
       <button type="button" role="tab">Domains</button>
     </div>
-    <div class="panel" role="tabpanel"><h4>AI &amp; Data</h4><ul class="chips"><li>AI/ML engineering</li><li>GenAI and agents</li><li>OpenAI, Claude, Gemini</li><li>LangChain</li><li>Hugging Face</li><li>Snowflake</li><li>Databricks</li><li>Airflow</li><li>Kafka</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Cloud &amp; DevOps</h4><ul class="chips"><li>AWS</li><li>Azure</li><li>Google Cloud</li><li>OCI</li><li>Red Hat OpenShift</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li><li>SRE</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>VLSI &amp; Silicon</h4><ul class="chips"><li>VLSI</li><li>Embedded systems</li><li>IoT</li><li>ROCm</li><li>HIP</li><li>PyTorch</li><li>GPU and AI infrastructure</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Enterprise apps</h4><ul class="chips"><li>Oracle ERP Cloud</li><li>Oracle HCM and SCM</li><li>OIC</li><li>Dynamics 365</li><li>Power Platform</li><li>SAP / HANA</li></ul></div>
-    <div class="panel" role="tabpanel"><h4>Engineering &amp; QA</h4><ul class="chips"><li>Java (Spring Boot)</li><li>Python</li><li>Go</li><li>Node.js</li><li>SDE</li><li>SDET / QE</li><li>Security (Okta, Vault)</li></ul></div>
+    <div class="panel" role="tabpanel"><h4>AI &amp; Data</h4><ul class="chips"><li>AI/ML engineering</li><li>GenAI and agents</li><li>LLM apps (OpenAI, Claude, Gemini)</li><li>Data engineering</li><li>Snowflake</li><li>Databricks</li><li>Analytics and BI</li></ul></div>
+    <div class="panel" role="tabpanel"><h4>Cloud &amp; DevOps</h4><ul class="chips"><li>Cloud engineers (AWS, Azure, GCP, OCI)</li><li>Kubernetes and OpenShift</li><li>DevOps and CI/CD</li><li>SRE</li><li>Build and release</li><li>Life cycle management: install, patch, upgrade</li></ul></div>
+    <div class="panel" role="tabpanel"><h4>VLSI &amp; Silicon</h4><ul class="chips"><li>VLSI</li><li>Embedded systems</li><li>IoT</li><li>ROCm and HIP</li><li>PyTorch</li><li>GPU and AI infrastructure</li></ul></div>
+    <div class="panel" role="tabpanel"><h4>Enterprise Apps</h4><ul class="chips"><li>Oracle ERP Cloud: Financials, SCM, HCM, PPM</li><li>OIC, BI Publisher, VBCS, APEX</li><li>Dynamics 365 Finance and Supply Chain</li><li>Power Platform</li><li>SAP / HANA</li><li>Salesforce</li></ul></div>
+    <div class="panel" role="tabpanel"><h4>Software Engineering</h4><ul class="chips"><li>Front end: Angular, React</li><li>Back end: Java, Node.js, Python, Go</li><li>Full stack: MERN, MEAN</li><li>Mobile: React Native, Android, iOS</li><li>Systems: C, C++</li><li>SDET / QA automation</li><li>Databases: Oracle, SQL, MongoDB</li></ul></div>
     <div class="panel" role="tabpanel"><h4>Domains</h4><ul class="chips"><li>Cloud infrastructure</li><li>CRM</li><li>ERP</li><li>SCM</li><li>Banking and financial services</li><li>Healthcare and life sciences</li><li>Retail</li><li>Manufacturing</li><li>Semiconductors</li><li>Energy</li></ul></div>
-  </div>
-
-  <div class="card mt">
-    <p class="k">How we screen</p>
-    <ol class="steps"><li>We agree a skills checklist with you</li><li>An engineer screens each profile</li><li>A technical call with the candidate</li><li>You get a shortlist with reasons</li></ol>
   </div>
 </div></section>
